@@ -4,11 +4,18 @@ const cors = require("cors");
 const fs = require("fs");
 const path = require("path");
 
-// Prefer a server-local .env if available, otherwise fall back to the repo root .env
 const envPath = fs.existsSync(path.join(__dirname, ".env"))
   ? path.join(__dirname, ".env")
   : path.join(__dirname, "..", ".env");
-require("dotenv").config({ path: envPath });
+
+const result = require("dotenv").config({ path: envPath, override: true });
+console.log("Dotenv result:", result); // ← add this
+
+const MONGODB_URI =
+  process.env.MONGODB_URI || "mongodb://localhost:27017/navin_portfolio";
+
+console.log("ENV PATH:", envPath);
+console.log("Mongo URI:", MONGODB_URI); // ← log AFTER defining
 
 const messagesRouter = require("./routes/messages");
 const portfolioRouter = require("./routes/portfolio");
@@ -44,10 +51,6 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
-// Connect to MongoDB and start server
-const MONGODB_URI =
-  process.env.MONGODB_URI || "mongodb://localhost:27017/navin_portfolio";
-
 mongoose
   .connect(MONGODB_URI)
   .then(() => {
@@ -60,3 +63,5 @@ mongoose
     console.error("❌ MongoDB connection error:", err.message);
     process.exit(1);
   });
+
+ 

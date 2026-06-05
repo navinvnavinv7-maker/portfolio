@@ -1,6 +1,9 @@
 const mongoose = require("mongoose");
 const path = require("path");
-require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
+const envPath = require("fs").existsSync(path.join(__dirname, ".env"))
+  ? path.join(__dirname, ".env")
+  : path.join(__dirname, "..", ".env");
+require("dotenv").config({ path: envPath });
 
 const Message = require("./models/Message");
 const Project = require("./models/Project");
