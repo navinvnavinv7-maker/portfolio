@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { MessageSquare, Calendar, Trash2, Send, Clock, User, Mail, Building, Inbox, Lock } from "lucide-react";
+import API from "../config";
 
 export default function Guestbook() {
   const [messages, setMessages] = useState([]);
@@ -19,7 +20,7 @@ export default function Guestbook() {
   // Load messages from MongoDB
   const loadMessages = async () => {
     try {
-      const res = await fetch("/api/messages");
+      const res = await fetch(`${API}/api/messages`);
       if (res.ok) {
         const data = await res.json();
         setMessages(data);
@@ -52,7 +53,7 @@ export default function Guestbook() {
     setSubmitting(true);
     
     try {
-      const res = await fetch("/api/messages", {
+      const res = await fetch(`${API}/api/messages`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)
@@ -109,7 +110,7 @@ export default function Guestbook() {
         return;
       }
 
-      const res = await fetch(`/api/messages/${id}`, {
+      const res = await fetch(`${API}/api/messages/${id}`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password: typed })

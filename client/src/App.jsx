@@ -5,6 +5,7 @@ import SkillsSection from "./components/SkillsSection";
 import ProjectsSection from "./components/ProjectsSection";
 import Guestbook from "./components/Guestbook";
 import { Terminal, Github, Mail, Globe, Brain, Code, FileText, ChevronRight } from "lucide-react";
+import API from "./config";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState("about");
@@ -28,7 +29,7 @@ export default function App() {
   useEffect(() => {
     const loadPortfolioData = async () => {
       try {
-        const res = await fetch("/api/portfolio");
+        const res = await fetch(`${API}/api/portfolio`);
         if (res.ok) {
           const data = await res.json();
           setProjects(data.projects);
