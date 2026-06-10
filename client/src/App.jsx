@@ -176,7 +176,7 @@ export default function App() {
             <span>•</span>
             <a href="mailto:navinvnavinv7@gmail.com" className="footer__link">navinvnavinv7@gmail.com</a>
             <span>•</span>
-            <a href="https://github.com/navinvnavinv7-maker" target="_blank" rel="noreferrer" className="footer__link">GitHub</a>
+            <a href="https://github.com/username" target="_blank" rel="noreferrer" className="footer__link">GitHub</a>
           </div>
           <p className="footer__desc">
             Designed with desktop precision and a responsive dark theme schema. Powered by a server-side Express runtime for portfolio APIs.

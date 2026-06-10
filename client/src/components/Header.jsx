@@ -53,7 +53,7 @@ export default function Header({ activeTab, setActiveTab }) {
         {/* Quick Social Contacts */}
         <div className="header__social" id="header-social-actions">
           <a
-            href="https://github.com/navinvnavinv7-maker"
+            href="https://github.com/username"
             target="_blank"
             rel="noreferrer"
             className="social-btn"
